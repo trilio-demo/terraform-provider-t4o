@@ -17,10 +17,12 @@ Terraform provider for TrilioVault for OpenStack (T4O). Manages backup targets, 
 ### Optional
 
 - `auth_url` (String) OpenStack Keystone endpoint. Falls back to `OS_AUTH_URL` environment variable.
-- `domain_name` (String) OpenStack domain name. Falls back to `OS_USER_DOMAIN_NAME` or `OS_DOMAIN_NAME`. Defaults to `Default`.
+- `domain_id` (String) OpenStack domain ID. Falls back to `OS_USER_DOMAIN_ID`, `OS_PROJECT_DOMAIN_ID`, or `OS_DOMAIN_ID`. Mutually exclusive with `domain_name`.
+- `domain_name` (String) OpenStack domain name. Falls back to `OS_USER_DOMAIN_NAME`, `OS_PROJECT_DOMAIN_NAME`, or `OS_DOMAIN_NAME`. Defaults to `Default`. Mutually exclusive with `domain_id`.
 - `insecure` (Boolean) Skip TLS certificate verification. For dev/lab environments only.
 - `password` (String, Sensitive) OpenStack password. Falls back to `OS_PASSWORD`.
-- `project_id` (String) OpenStack project (tenant) UUID. Falls back to `OS_PROJECT_ID`.
+- `project_id` (String) OpenStack project (tenant) UUID. Falls back to `OS_PROJECT_ID` or `OS_TENANT_ID`. Provide this or `project_name`.
+- `project_name` (String) OpenStack project (tenant) name. Falls back to `OS_PROJECT_NAME` or `OS_TENANT_NAME`. The provider resolves the project UUID from the auth token when only a name is given.
 - `username` (String) OpenStack username. Falls back to `OS_USERNAME`.
 - `wlm_endpoint` (String) Override WLM base URL (e.g. `http://10.0.0.10:8781/v1`). Normally auto-discovered from Keystone catalog.
 - `wlm_service_type` (String) Keystone catalog service type for WLM endpoint discovery. Defaults to `workloads` (Kolla); use `workloadmgr` for DevStack.
